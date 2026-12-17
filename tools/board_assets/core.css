@@ -1,0 +1,252 @@
+/* Ядро стилей доски 2.0 (H-114): только переменные --board-* с нейтральными
+   значениями. Тема проекта (настройка [board] theme_css) подменяет значения
+   переменных и назначает ролям классы своей дизайн-системы
+   (--board-class-<роль>: "…"); ядро имён дизайн-системы не знает. Нет темы —
+   доска нейтральна, а не сломана. Тёмная тема — по системной настройке. */
+:root {
+  color-scheme: light dark;
+  --board-bg: #f5f5f4;
+  --board-surface: #ffffff;
+  --board-surface-sunken: #ececea;
+  --board-ink: #1f2328;
+  --board-muted: #61666b;
+  --board-line: #deded9;
+  --board-accent: #3b6fd4;
+  --board-accent-soft: #e2eafa;
+  --board-accent-strong: #244f9e;
+  --board-ok-bg: #dff1e2;
+  --board-ok-ink: #1d5a2b;
+  --board-warn-bg: #f8eccb;
+  --board-warn-ink: #6b4a05;
+  --board-error-bg: #f8dfda;
+  --board-error-ink: #8a2a1c;
+  --board-progress-bg: #dde8f4;
+  --board-progress-ink: #245078;
+  --board-font-text: system-ui, "Segoe UI", sans-serif;
+  --board-font-display: system-ui, "Segoe UI", sans-serif;
+  --board-font-mono: ui-monospace, Consolas, monospace;
+  --board-radius-sm: 6px;
+  --board-radius-md: 10px;
+  --board-radius-lg: 14px;
+  --board-radius-full: 999px;
+  --board-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  --board-gap: 8px;
+  --board-pad: 16px;
+  --board-pad-lg: 24px;
+  --board-width: 1200px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --board-bg: #15171a;
+    --board-surface: #1d2024;
+    --board-surface-sunken: #121417;
+    --board-ink: #e6e8ea;
+    --board-muted: #9aa1a8;
+    --board-line: #30353c;
+    --board-accent: #7aa5f2;
+    --board-accent-soft: #23314a;
+    --board-accent-strong: #a9c4f7;
+    --board-ok-bg: #1d3524;
+    --board-ok-ink: #a6dbb1;
+    --board-warn-bg: #3a2f12;
+    --board-warn-ink: #f0d58a;
+    --board-error-bg: #43201b;
+    --board-error-ink: #f4b4a8;
+    --board-progress-bg: #1c2d40;
+    --board-progress-ink: #a9c8ea;
+    --board-shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--board-bg); }
+body.board-page {
+  margin: 0; background: var(--board-bg); color: var(--board-ink);
+  font: 15px/1.5 var(--board-font-text);
+}
+.board-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.board-bar, .board-banners, .board-tabs, .board-main, .board-footer {
+  max-width: var(--board-width); margin-left: auto; margin-right: auto;
+  padding-left: var(--board-pad-lg); padding-right: var(--board-pad-lg);
+}
+.board-bar {
+  display: flex; align-items: center; gap: var(--board-pad); flex-wrap: wrap;
+  padding-top: var(--board-pad-lg); padding-bottom: var(--board-pad);
+}
+.board-title { font: 650 24px/32px var(--board-font-display); margin: 0; letter-spacing: -.01em; }
+.board-fresh, .board-chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px;
+  border-radius: var(--board-radius-full); font-size: 13px; font-weight: 550;
+  background: var(--board-surface-sunken); color: var(--board-ink); white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.board-chip-ok { background: var(--board-ok-bg); color: var(--board-ok-ink); }
+.board-chip-warn { background: var(--board-warn-bg); color: var(--board-warn-ink); }
+.board-chip-error { background: var(--board-error-bg); color: var(--board-error-ink); }
+.board-chip-progress { background: var(--board-progress-bg); color: var(--board-progress-ink); }
+.board-chip-accent { background: var(--board-accent-soft); color: var(--board-accent-strong); }
+.board-search-wrap { margin-left: auto; flex: 0 1 320px; min-width: 200px; }
+.board-search {
+  width: 100%; height: 40px; padding: 0 14px; border: 1px solid var(--board-line);
+  border-radius: var(--board-radius-md); background: var(--board-surface); color: var(--board-ink);
+  font: inherit;
+}
+.board-search:focus { outline: 2px solid var(--board-accent); outline-offset: 1px; }
+.board-banners { display: flex; flex-direction: column; gap: var(--board-gap); }
+.board-banner {
+  display: flex; gap: 12px; align-items: flex-start; padding: 12px var(--board-pad);
+  border-radius: var(--board-radius-md); background: var(--board-progress-bg); color: var(--board-progress-ink);
+}
+.board-banner-error { background: var(--board-error-bg); color: var(--board-error-ink); }
+.board-banner-warn { background: var(--board-warn-bg); color: var(--board-warn-ink); }
+.board-banner-title { font-weight: 650; }
+.board-banner-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.board-tabs { display: flex; gap: var(--board-gap); flex-wrap: wrap; padding-top: var(--board-pad); padding-bottom: var(--board-pad); }
+.board-tab {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px;
+  border: 0; border-radius: var(--board-radius-full); background: transparent;
+  color: var(--board-muted); font: 550 14px/20px var(--board-font-text); cursor: pointer;
+}
+.board-tab[aria-selected="true"] { background: var(--board-accent-soft); color: var(--board-accent-strong); }
+.board-tab-count {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--board-radius-full);
+  background: var(--board-surface-sunken); font-size: 12px; display: inline-grid; place-items: center;
+}
+.board-tab-error { background: var(--board-error-bg); color: var(--board-error-ink); }
+.board-main { padding-bottom: var(--board-pad-lg); }
+.board-section { display: flex; flex-direction: column; gap: var(--board-pad); }
+.board-panel {
+  background: var(--board-surface); border-radius: var(--board-radius-lg);
+  padding: var(--board-pad-lg); box-shadow: var(--board-shadow); min-width: 0;
+}
+.board-panel-title { font: 650 18px/26px var(--board-font-display); margin: 0 0 12px; }
+.board-overline {
+  display: block; font-size: 12px; font-weight: 650; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--board-muted);
+}
+.board-incomplete { padding: 12px var(--board-pad); border-radius: var(--board-radius-md); background: var(--board-surface-sunken); }
+.board-incomplete-list { margin: 4px 0 0; padding-left: 18px; color: var(--board-muted); font-size: 14px; }
+.board-empty, .board-muted { color: var(--board-muted); }
+.board-empty { margin: 0; }
+.board-code, code { font: 13px/1.4 var(--board-font-mono); }
+.board-footer { padding-bottom: var(--board-pad-lg); font-size: 13px; color: var(--board-muted); }
+.board-footer p { margin: 0 0 4px; }
+.board-filters { display: flex; gap: var(--board-gap); flex-wrap: wrap; }
+.board-filter {
+  height: 34px; padding: 0 14px; border: 0; border-radius: var(--board-radius-full);
+  background: var(--board-surface-sunken); color: var(--board-ink); font: inherit; font-size: 14px; cursor: pointer;
+}
+.board-filter[aria-pressed="true"] { background: var(--board-accent-soft); color: var(--board-accent-strong); }
+[hidden] { display: none !important; }
+/* Общий компонент карточки задачи (H-119, им пользуется и H-120): Board.card. */
+.board-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; color: var(--board-ink); }
+.board-card-head { display: flex; align-items: center; gap: var(--board-gap); flex-wrap: wrap; }
+/* Рамка карточки в сетке раздела (H-120) — та же, что у подсказки Ганта
+   (.board-rm-tip H-119), без тени всплывающего слоя. */
+.board-card-framed {
+  padding: var(--board-pad); border-radius: var(--board-radius-lg); background: var(--board-surface);
+  border: 1px solid var(--board-line); box-shadow: var(--board-shadow);
+}
+/* Длинная пометка («закрыта решением владельца — …») не раздвигает карточку:
+   обрезается многоточием, целиком — в подсказке (title). */
+.board-card-chip { max-width: 100%; min-width: 0; overflow: hidden; }
+.board-card-links { display: flex; gap: 12px; margin-left: auto; padding-left: 8px; font-size: 14px; }
+.board-card-link { color: var(--board-accent); }
+.board-card-id { font: 650 14px/20px var(--board-font-mono); }
+.board-card-title { margin: 0; font: 650 16px/22px var(--board-font-display); }
+.board-card-text { margin: 0; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.board-card-meta { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0; font-size: 13px; line-height: 18px; }
+.board-card-meta-key { color: var(--board-muted); }
+.board-card-meta-value { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.board-card-dod { display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid var(--board-line); }
+/* Роль overline делает заголовок блоком и снимает треугольник раскрытия —
+   свёрнутый DoD (dodCollapsed, H-120) не выглядел бы раскрываемым. */
+.board-card-dod > summary.board-card-dod-title { cursor: pointer; display: list-item; }
+.board-card-dod-missing { margin: 0; font-size: 13px; color: var(--board-warn-ink); }
+.board-card-rich { display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 18px; }
+.board-card-para, .board-card-list { margin: 0; }
+.board-card-list { padding-left: 18px; }
+.board-card-code { font: 12px/1.4 var(--board-font-mono); padding: 0 3px; border-radius: 4px; background: var(--board-surface-sunken); overflow-wrap: anywhere; }
+.board-card-table-wrap { overflow-x: auto; border-radius: var(--board-radius-sm); }
+.board-card-table { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 17px; }
+.board-card-table th { text-align: left; font-size: 11px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--board-muted); background: var(--board-surface-sunken); padding: 6px 8px; }
+.board-card-table td { padding: 5px 8px; vertical-align: top; border-top: 1px solid var(--board-line); overflow-wrap: break-word; hyphens: auto; }
+/* break-word, а не anywhere: anywhere сжимает колонку до буквы и рвёт слова
+   без дефиса; длинное слово — переносом по словарю (lang="ru" страницы). */
+/* То же для кода в ячейке: anywhere у .board-card-code сжимал колонку до
+   буквы («verif|y» в карточке харнесса H-120). */
+.board-card-table .board-card-code { overflow-wrap: break-word; }
+/* Поле ввода режима сервера (H-124): Board.inputForm. Только переменные
+   --board-*: в режиме file:// этих узлов нет вовсе. */
+.board-input-box { margin-top: 10px; min-width: 0; }
+.board-input-summary {
+  display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; list-style: none;
+  border: 1px solid var(--board-line); border-radius: var(--board-radius-full); background: var(--board-surface);
+  color: var(--board-accent-strong); font-size: 13px; font-weight: 600; cursor: pointer; user-select: none;
+}
+.board-input-summary::-webkit-details-marker { display: none; }
+.board-input-summary::before { content: "✎"; font-size: 13px; }
+.board-input-summary:hover { background: var(--board-accent-soft); }
+.board-input-summary:focus-visible { outline: 2px solid var(--board-accent); outline-offset: 1px; }
+.board-input-box[open] > .board-input-summary { background: var(--board-accent-soft); }
+.board-input-form { display: flex; flex-direction: column; gap: var(--board-gap); margin-top: 8px; max-width: 760px; min-width: 0; }
+.board-input-text {
+  width: 100%; min-height: 64px; padding: 10px 14px; resize: vertical;
+  border: 1px solid var(--board-line); border-radius: var(--board-radius-md);
+  background: var(--board-surface); color: var(--board-ink); font: inherit; font-size: 14px; line-height: 1.45;
+}
+.board-input-text::placeholder { color: var(--board-muted); }
+.board-input-text:focus { outline: 2px solid var(--board-accent); outline-offset: 1px; border-color: var(--board-accent); }
+.board-input-text:disabled { background: var(--board-surface-sunken); color: var(--board-muted); }
+.board-input-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.board-input-send {
+  height: 34px; padding: 0 16px; border: 0; border-radius: var(--board-radius-full); flex: none;
+  background: var(--board-accent); color: var(--board-surface); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.board-input-send:hover { background: var(--board-accent-strong); }
+.board-input-send:focus-visible { outline: 2px solid var(--board-accent-strong); outline-offset: 2px; }
+.board-input-send:disabled { background: var(--board-surface-sunken); color: var(--board-muted); cursor: default; }
+.board-input-status { flex: 1 1 240px; margin: 0; min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
+.board-input-ok { color: var(--board-ok-ink); }
+.board-input-warn { color: var(--board-warn-ink); }
+.board-input-error { color: var(--board-error-ink); }
+.board-input-progress { color: var(--board-progress-ink); }
+.board-input-trail { margin: 6px 0 0; font-size: 13px; }
+.board-input-trail-pending { color: var(--board-progress-ink); }
+.board-input-trail-done { color: var(--board-ok-ink); }
+/* Поручение владельца (H-140): две строки, целиком — по раскрытию. */
+.board-order { margin: 6px 0 0; }
+.board-order-text { cursor: pointer; white-space: pre-wrap; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.board-order[open] > .board-order-text { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.board-order-missing { font-size: 14px; }
+.board-order-clipped { margin: 4px 0 0; font-size: 13px; }
+/* Цель перехода по адресу (#focus=…, H-140). */
+.board-focused { outline: 2px solid var(--board-accent); outline-offset: 4px; border-radius: var(--board-radius-md); }
+/* Ответ на запись реестра одним действием (H-141): Board.decisionAnswer.
+   Вариант — кнопка во всю ширину с формулировкой и ценой: читается как выбор,
+   а не как ссылка. Без сервера — плашка тона предупреждения с командой. */
+.board-decide { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-width: 760px; min-width: 0; }
+.board-decide-options { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.board-decide-option {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; padding: 8px 14px; text-align: left;
+  border: 1px solid var(--board-line); border-radius: var(--board-radius-md); background: var(--board-surface);
+  color: var(--board-ink); font: inherit; font-size: 14px; cursor: pointer; min-width: 0;
+}
+.board-decide-option:hover { background: var(--board-accent-soft); border-color: var(--board-accent); }
+.board-decide-option:focus-visible { outline: 2px solid var(--board-accent); outline-offset: 1px; }
+.board-decide-option:disabled { color: var(--board-muted); cursor: default; }
+.board-decide-option-text { font-weight: 600; overflow-wrap: anywhere; }
+.board-decide-cost { color: var(--board-muted); font-size: 13px; overflow-wrap: anywhere; }
+.board-decide-secondary {
+  height: 34px; padding: 0 16px; border: 1px solid var(--board-accent); border-radius: var(--board-radius-full); flex: none;
+  background: var(--board-surface); color: var(--board-accent-strong); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.board-decide-secondary:hover { background: var(--board-accent-soft); }
+.board-decide-secondary:focus-visible { outline: 2px solid var(--board-accent-strong); outline-offset: 2px; }
+.board-decide-secondary:disabled { border-color: var(--board-line); color: var(--board-muted); cursor: default; }
+.board-decide-offline {
+  padding: 8px 14px; border-radius: var(--board-radius-md); background: var(--board-warn-bg); color: var(--board-warn-ink);
+}
+.board-decide-offline-title { margin: 0; font-weight: 650; }
+.board-decide-option-list { margin: 0; padding-left: 18px; }
+.board-decide-option-item { display: flex; flex-direction: column; overflow-wrap: anywhere; }
+.board-decide-command { margin: 0; font-size: 13px; overflow-wrap: anywhere; }

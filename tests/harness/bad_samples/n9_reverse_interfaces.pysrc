@@ -1,0 +1,6 @@
+# rule: Н9
+# layer: application
+# Обратный импорт: прикладной слой знает про композиционный корень (T-033).
+from interior.interfaces.cli import main
+
+RUN = main

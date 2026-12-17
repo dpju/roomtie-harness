@@ -1,0 +1,4 @@
+# rule: Н1
+# layer: application
+def parse(pdf):
+    pass

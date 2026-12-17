@@ -1,0 +1,109 @@
+/* Раздел «Роадмап продукта» (H-119): диаграмма Ганта. Только переменные
+   --board-*: тема проекта подменяет значения, а не правила. Положение полосы —
+   доли шкалы --board-rm-x и --board-rm-w от ширины дорожки (раскладку считает roadmap.py). */
+.board-rm-toolbar { display: flex; flex-direction: column; gap: 12px; }
+.board-rm-filter-row { align-items: center; }
+.board-rm-filter-hint { margin: 0; font-size: 13px; line-height: 18px; }
+.board-rm-filter-summary { color: var(--board-ink); font-weight: 600; }
+.board-rm-state-filter { display: inline-flex; align-items: center; gap: 8px; }
+.board-rm-counts { display: flex; flex-wrap: wrap; gap: var(--board-gap); }
+.board-rm-swatch { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+.board-rm-swatch-done, .board-rm-bar-done { background: var(--board-ok-ink); }
+.board-rm-swatch-active, .board-rm-bar-active { background: var(--board-progress-ink); }
+.board-rm-swatch-queued, .board-rm-bar-queued {
+  background: var(--board-surface-sunken); box-shadow: inset 0 0 0 1.5px var(--board-muted);
+}
+.board-rm-swatch-owner, .board-rm-bar-owner {
+  background: var(--board-warn-bg); box-shadow: inset 0 0 0 1.5px var(--board-warn-ink);
+}
+.board-rm-swatch-closed, .board-rm-bar-closed {
+  background: transparent; box-shadow: inset 0 0 0 1.5px var(--board-muted);
+}
+
+.board-rm-panel { padding-top: var(--board-pad); padding-bottom: var(--board-pad); }
+.board-rm-gantt { --board-rm-label: clamp(220px, 27%, 320px); --board-rm-row: 30px; position: relative; }
+.board-rm-axis {
+  position: sticky; top: 0; z-index: 4; display: grid; grid-template-columns: var(--board-rm-label) 1fr;
+  align-items: end; height: 44px; background: var(--board-surface); border-bottom: 1px solid var(--board-line);
+}
+.board-rm-axis-label { padding: 0 0 8px 4px; }
+.board-rm-axis-track { position: relative; height: 100%; }
+.board-rm-tick, .board-rm-today-label, .board-rm-future-label {
+  position: absolute; bottom: 8px; left: calc(var(--board-rm-x) * 100%); font-size: 12px; line-height: 16px;
+  white-space: nowrap; color: var(--board-muted); font-variant-numeric: tabular-nums;
+}
+.board-rm-tick { padding-left: 6px; }
+.board-rm-today-label {
+  top: 2px; bottom: auto; transform: translateX(-50%); padding: 1px 8px; border-radius: var(--board-radius-full);
+  background: var(--board-accent); color: var(--board-surface); font-weight: 650;
+}
+.board-rm-future-label { width: calc(var(--board-rm-w) * 100%); padding-left: 10px; overflow: hidden; text-overflow: ellipsis; }
+
+.board-rm-chart { position: relative; padding-bottom: 4px; }
+.board-rm-backdrop { position: absolute; top: 0; bottom: 0; left: var(--board-rm-label); right: 0; pointer-events: none; }
+.board-rm-gridline { position: absolute; top: 0; bottom: 0; left: calc(var(--board-rm-x) * 100%); border-left: 1px dashed var(--board-line); }
+.board-rm-future-zone {
+  position: absolute; top: 0; bottom: 0; left: calc(var(--board-rm-x) * 100%); width: calc(var(--board-rm-w) * 100%);
+  background: repeating-linear-gradient(135deg, transparent 0 7px, var(--board-surface-sunken) 7px 8px);
+}
+.board-rm-today { position: absolute; top: 0; bottom: 0; left: calc(var(--board-rm-x) * 100%); border-left: 2px solid var(--board-accent); }
+.board-rm-links { position: absolute; top: 0; left: 0; z-index: 1; pointer-events: none; overflow: visible; }
+.board-rm-link { fill: none; stroke: var(--board-muted); stroke-width: 1.1; opacity: .4; transition: opacity .12s ease; }
+.board-rm-arrowhead { fill: var(--board-muted); }
+.board-rm-chart.is-focus .board-rm-link { opacity: .06; }
+/* Подсвеченные — в своём слое над группами строк (z-index 2) и под осью (4):
+   фон связанной строки непрозрачен и закрыл бы концы стрелки. */
+.board-rm-links-hot { position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none; overflow: visible; }
+.board-rm-chart.is-focus .board-rm-link.is-hot { opacity: 1; stroke: var(--board-accent); stroke-width: 2; }
+.board-rm-link-halo { fill: none; stroke: var(--board-surface); stroke-width: 4; opacity: .6; }
+.board-rm-arrowhead-hot { fill: var(--board-accent); }
+
+.board-rm-group { position: relative; z-index: 2; }
+.board-rm-group-head {
+  display: flex; align-items: center; gap: 10px; height: 40px; margin-top: 6px; padding: 0 8px;
+  border-radius: var(--board-radius-md); background: var(--board-surface-sunken); cursor: pointer;
+  list-style: none; position: relative; z-index: 3;
+}
+.board-rm-group-head::-webkit-details-marker { display: none; }
+.board-rm-group-head::before {
+  content: ""; width: 7px; height: 7px; margin: 0 4px 0 2px; flex: none;
+  border-right: 2px solid var(--board-muted); border-bottom: 2px solid var(--board-muted);
+  transform: rotate(-45deg); transition: transform .12s ease;
+}
+.board-rm-group[open] > .board-rm-group-head::before { transform: rotate(45deg); }
+.board-rm-group-name { font: 650 14px/20px var(--board-font-display); }
+.board-rm-group-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--board-muted); font-size: 13px; }
+
+.board-rm-row {
+  display: grid; grid-template-columns: var(--board-rm-label) 1fr; align-items: center; height: var(--board-rm-row);
+  border-radius: var(--board-radius-sm); outline: none; cursor: default;
+}
+.board-rm-row:hover, .board-rm-row:focus-visible { background: var(--board-accent-soft); }
+.board-rm-row:focus-visible { box-shadow: inset 0 0 0 2px var(--board-accent); }
+.board-rm-label { display: flex; align-items: baseline; gap: 8px; min-width: 0; padding: 0 12px 0 8px; font-size: 13px; }
+.board-rm-id { flex: none; font: 600 12.5px/18px var(--board-font-mono); }
+.board-rm-phrase { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board-rm-row-closed .board-rm-phrase, .board-rm-row-closed .board-rm-id { color: var(--board-muted); text-decoration: line-through; }
+.board-rm-track { position: relative; height: 100%; }
+.board-rm-bar {
+  position: absolute; top: 8px; height: 14px; left: calc(var(--board-rm-x) * 100%); width: calc(var(--board-rm-w) * 100%);
+  min-width: 6px; border-radius: 4px; z-index: 2; transition: opacity .12s ease;
+}
+.board-rm-bar-point { width: 10px; min-width: 10px; height: 10px; top: 10px; margin-left: -5px; border-radius: 50%; }
+.board-rm-caption {
+  position: absolute; top: 6px; left: calc((var(--board-rm-x) + var(--board-rm-w)) * 100%); padding-left: 8px;
+  font-size: 11.5px; line-height: 18px; white-space: nowrap; color: var(--board-muted); font-variant-numeric: tabular-nums;
+}
+.board-rm-caption-left { left: auto; right: calc((1 - var(--board-rm-x)) * 100%); padding: 0 8px 0 0; }
+.board-rm-bar-point + .board-rm-caption { padding-left: 12px; }
+.board-rm-chart.is-focus .board-rm-row:not(.is-related) .board-rm-bar { opacity: .3; }
+.board-rm-chart.is-focus .board-rm-row.is-related:not(.is-current) { background: var(--board-surface-sunken); }
+.board-rm-chart.is-focus .board-rm-row.is-related .board-rm-bar { box-shadow: 0 0 0 2px var(--board-surface), 0 0 0 4px var(--board-accent); }
+.board-rm-empty { padding: var(--board-pad) 8px; }
+
+.board-rm-tip {
+  position: fixed; z-index: 50; width: min(480px, calc(100vw - 24px)); max-height: calc(100vh - 24px); overflow: auto;
+  padding: var(--board-pad); border-radius: var(--board-radius-lg); background: var(--board-surface);
+  border: 1px solid var(--board-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .18), 0 2px 6px rgba(0, 0, 0, .08);
+}

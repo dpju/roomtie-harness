@@ -1,0 +1,7 @@
+# rule: Н9
+# layer: validation
+import ortools
+
+
+def solve():
+    return ortools

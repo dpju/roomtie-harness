@@ -1,0 +1,5 @@
+# rule: Н1
+# layer: application
+def solve(scene, request):
+    """Разместить предмет."""
+    ...

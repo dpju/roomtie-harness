@@ -1,0 +1,6 @@
+# rule: Н9
+# layer: application
+# Веб-каркас вне interfaces/api: разрешён только там (ADR-0034, H-030).
+import fastapi
+
+APP = fastapi.FastAPI()

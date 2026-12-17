@@ -1,0 +1,4 @@
+{"type": "user", "timestamp": "2026-12-03T17:00:00.000Z", "isSidechain": false, "entrypoint": "claude-vscode", "version": "2.1.334", "sessionId": "11111111-2222-3333-4444-555555555555", "message": {"role": "user", "content": [{"type": "text", "text": "Начинаем"}]}}
+{"type": "assistant", "timestamp": "2026-12-03T17:00:05.000Z", "message": {"usage"
+[1, 2, 3]
+{"type": "assistant", "timestamp": "2026-12-03T17:00:10.000Z", "isSidechain": false, "entrypoint": "claude-vscode", "version": "2.1.334", "sessionId": "11111111-2222-3333-4444-555555555555", "requestedModel": "<synthetic>", "message": {"id": "msg_20261203T170010.000Z", "type": "message", "role": "assistant", "model": "<synthetic>", "content": [{"type": "text", "text": "Ошибка API"}], "stop_reason": null}}

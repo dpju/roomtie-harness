@@ -1,0 +1,67 @@
+/* Тема доски харнесса для Roomtie (H-114): слой поверх нейтрального ядра
+   (tools/board_assets/core.css). Подключается настройкой [board] theme_css;
+   файлы дизайн-системы — [board] theme_files (static/ds/tokens.css,
+   components.css; их не правит никто, ADR-0042) вставляются перед этим слоем,
+   поэтому токены здесь уже определены, а тёмный вариант следует системной
+   настройке так же, как у приложения (tokens.css, prefers-color-scheme).
+
+   Две части: значения переменных --board-* через токены и назначение ролям
+   элементов классов компонентов дизайн-системы (--board-class-<роль>; ядро
+   скрипта добавляет эти классы к своим board-<роль>). */
+:root {
+  --board-bg: var(--surface);
+  --board-surface: var(--surface-raised);
+  --board-surface-sunken: var(--surface-sunken);
+  --board-ink: var(--ink);
+  --board-muted: var(--ink-muted);
+  --board-line: var(--field-hover);
+  --board-accent: var(--accent);
+  --board-accent-soft: var(--accent-soft);
+  --board-accent-strong: var(--accent-strong);
+  --board-ok-bg: var(--success-surface);
+  --board-ok-ink: var(--success-ink);
+  --board-warn-bg: var(--warning-surface);
+  --board-warn-ink: var(--warning-ink);
+  --board-error-bg: var(--danger-surface);
+  --board-error-ink: var(--danger-ink);
+  --board-progress-bg: var(--progress-surface);
+  --board-progress-ink: var(--progress-ink);
+  --board-font-text: var(--font-text);
+  --board-font-display: var(--font-display);
+  --board-radius-sm: var(--radius-sm);
+  --board-radius-md: var(--radius-md);
+  --board-radius-lg: var(--radius-lg);
+  --board-radius-full: var(--radius-full);
+  --board-shadow: var(--elevation-1);
+  --board-gap: var(--space-2);
+  --board-pad: var(--space-4);
+  --board-pad-lg: var(--space-5);
+  --board-width: var(--content-max-width);
+
+  --board-class-page: "ds-root";
+  --board-class-tabs: "tabs";
+  --board-class-tab: "tabs__item";
+  --board-class-tab-count: "tabs__count";
+  --board-class-panel: "panel panel--compact";
+  --board-class-panel-title: "panel__title";
+  --board-class-chip: "chip chip--plain";
+  --board-class-chip-ok: "chip chip--ok";
+  --board-class-chip-warn: "chip chip--warn";
+  --board-class-chip-error: "chip chip--error";
+  --board-class-chip-progress: "chip chip--progress";
+  --board-class-chip-accent: "chip chip--accent";
+  --board-class-filter: "chip chip--filter";
+  --board-class-banner: "banner";
+  --board-class-banner-error: "banner--error";
+  --board-class-banner-warn: "banner--warn";
+  --board-class-banner-icon: "banner__icon";
+  --board-class-banner-body: "banner__body";
+  --board-class-banner-title: "banner__title";
+  --board-class-search: "field__control";
+  --board-class-overline: "overline";
+  --board-class-muted: "muted";
+}
+/* Заголовок доски — шрифтом заголовков дизайн-системы, как шапка приложения. */
+.board-title { font-family: var(--font-display); }
+/* Поле поиска — компактное поле дизайн-системы (field__control) в шапке. */
+.board-search.field__control { min-height: var(--control-height-compact); }

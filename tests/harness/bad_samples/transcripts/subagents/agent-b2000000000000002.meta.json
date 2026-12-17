@@ -1,0 +1,9 @@
+{
+  "agentType": "critic",
+  "isBuiltIn": false,
+  "description": "Принять или отклонить итог",
+  "toolUseId": "toolu_spawn_b2",
+  "spawnDepth": 2,
+  "parentAgentId": "a1000000000000001",
+  "finished": true
+}

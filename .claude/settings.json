@@ -1,0 +1,346 @@
+{
+  "$comment": "Хуки проекта. Скрипты лежат в tools/hooks/, работают на стандартной библиотеке и запускаются системным python — окружение проекта им не нужно. Все открываются при отказе: внутренняя ошибка хука это разрешение, а не запрет. Путь через $CLAUDE_PROJECT_DIR, никогда относительный: сессия может работать в подкаталоге, а падение PreToolUse-хука блокирует все инструменты. Обоснование каждого хука — в docstring его скрипта. board_hook (H-001) подключён к восьми событиям и различает их по hook_event_name; PostToolUse — без матчера, к Notification и PermissionRequest — синхронно (H-117): флаг «нужен владелец» ставится на запросе разрешения и уведомлении, снимается следующим UserPromptSubmit или PostToolUse любого инструмента; к Stop — синхронно с timeout 600 (H-143): объявленное `board.py wait` ожидание держит ход до ответа с доски (board_unblock.STOP_WAIT_SECONDS, 540 с), ответ продолжает сессию. context_budget_hook (H-110, H-121) — к пяти: UserPromptSubmit и PostToolUse (предупреждение о расходе контекста главной нити на 40 % окна модели и через каждые 5 п. п.; на защёлке смены — путь передачи и команда tools/succession.py launch), PreToolUse без матчера (отказ новым поручениям на 50 % или после автосжатия; сменённой сессии — отказ всему, кроме чтения, поэтому матчера нет), PreCompact (автосжатие отклоняется и ставит защёлку смены — ADR-0056), Stop (защёлка без преемника — decision block один раз); смена и запрет 50 % выключены решением владельца 8.12.2026 — H-149, выключатель SUCCESSION в скрипте хука: автосжатие проходит, остаются строки расхода и отказ уже сменённой сессии. dispatcher_watch (H-171) — асинхронный к SessionStart: метка живости диспетчера харнесса 3.0 старше 30 с или её нет — фоном board_server.py --dispatcher из основного дерева; в worktree молчит. board_refresh (H-114) — асинхронный (\"async\": true) к восьми событиям, меняющим данные доски: SessionStart, UserPromptSubmit, PostToolUse, SubagentStart, SubagentStop, Notification, Stop, SessionEnd; собирает снимок доски 2.0 (.claude/board/board-data.js) не чаще раза в 3 с, board_hook страницу больше не пересобирает.",
+  "$comment_permissions": "Режим разрешений для сессий без присутствия (H-033, решение владельца 30 октября 2026): цикл tools/run_waves.py запускает claude -p на волну, спросить разрешения там некому, и инструмент без правила allow отклоняется — сессия ничего не сдаёт. acceptEdits принимает правки файлов внутри дерева (worktree субагентов — тоже внутри); allow перечисляет только то, чем пользуются протокол /task и скилл /wave: python/uv/git и чтение через стандартные утилиты обеих оболочек. Запуск скрипта слияния .claude/outbox/merge-branch.ps1 разрешён ровно этим путём (H-136, решение владельца Q-492): агент и волны сливают сами после verify --full, без allow режим auto и claude -p остановились бы на запросе разрешения; форма с прямой косой — для Git Bash, где обратная без кавычек съедается. Отказы без -NoPush и без -Branch держит guard.py. Предохранители остаются хуками (guard.py: product/, merge, push, reset --hard); deny дублирует их для git на случай, если хук откроется на внутренней ошибке — хук открывается при отказе, правило deny нет. Режим не повышать до bypassPermissions: он отключает и хуки. Решение владельца 3.12.2026 (H-127): всё, что запускает координатор, — в режиме auto (tools/run_waves.py, tools/launch_coordinator.py, tools/succession.py launch — флагом --permission-mode auto, роли .claude/agents/ — полем permissionMode), рутину — ветки, worktree, исполнителей, проверки окружения — координатор решает сам; worktree рядом с деревом (../<дерево>-wt-*) — рабочий каталог через --add-dir .. тех же запусков, а не additionalDirectories с личным абсолютным путём. Сюда же — утилиты чтения PowerShell для составных команд (Select-Object, Where-Object, Join-Path, Get-Date…) и git -C: только то, что не пишет и не удаляет. defaultMode интерактивных сессий владельца остаётся acceptEdits. Применено по ответу владельца на Q-500 (7.12.2026).",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": [
+      "Bash(python *)",
+      "Bash(python3 *)",
+      "Bash(.venv/Scripts/python *)",
+      "Bash(.venv/Scripts/python.exe *)",
+      "Bash(uv *)",
+      "Bash(git *)",
+      "Bash(ruff *)",
+      "Bash(pytest *)",
+      "Bash(mypy *)",
+      "Bash(cd *)",
+      "Bash(export *)",
+      "Bash(pwd)",
+      "Bash(ls *)",
+      "Bash(ls)",
+      "Bash(cat *)",
+      "Bash(head *)",
+      "Bash(tail *)",
+      "Bash(sed -n *)",
+      "Bash(grep *)",
+      "Bash(rg *)",
+      "Bash(find *)",
+      "Bash(wc *)",
+      "Bash(diff *)",
+      "Bash(sort *)",
+      "Bash(uniq *)",
+      "Bash(echo *)",
+      "Bash(printf *)",
+      "Bash(mkdir *)",
+      "Bash(test *)",
+      "Bash(true)",
+      "PowerShell(python *)",
+      "PowerShell(uv *)",
+      "PowerShell(git *)",
+      "PowerShell(Set-Location *)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-Content *)",
+      "PowerShell(Get-Item *)",
+      "PowerShell(Select-String *)",
+      "PowerShell(Test-Path *)",
+      "PowerShell(Write-Host *)",
+      "PowerShell(Write-Output *)",
+      "PowerShell(New-Item -ItemType Directory *)",
+      "Bash(git -C *)",
+      "PowerShell(echo *)",
+      "PowerShell(Select-Object *)",
+      "PowerShell(Where-Object *)",
+      "PowerShell(Sort-Object *)",
+      "PowerShell(Measure-Object)",
+      "PowerShell(Measure-Object *)",
+      "PowerShell(Format-Table)",
+      "PowerShell(Format-Table *)",
+      "PowerShell(Out-String)",
+      "PowerShell(Out-String *)",
+      "PowerShell(Join-Path *)",
+      "PowerShell(Split-Path *)",
+      "PowerShell(Resolve-Path *)",
+      "PowerShell(Get-Location)",
+      "PowerShell(Get-Location *)",
+      "PowerShell(Get-Date)",
+      "PowerShell(Get-Date *)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .claude\\outbox\\merge-branch.ps1 *)",
+      "Bash(powershell -ExecutionPolicy Bypass -File .claude/outbox/merge-branch.ps1 *)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File .claude\\outbox\\merge-branch.ps1 *)",
+      "PowerShell(powershell -ExecutionPolicy Bypass -File .claude/outbox/merge-branch.ps1 *)"
+    ],
+    "deny": [
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(git rebase *)",
+      "Bash(git reset --hard)",
+      "Bash(git reset --hard *)",
+      "Bash(git commit --amend)",
+      "Bash(git commit --amend *)",
+      "PowerShell(git push)",
+      "PowerShell(git push *)",
+      "PowerShell(git merge *)",
+      "PowerShell(git rebase *)",
+      "PowerShell(git reset --hard)",
+      "PowerShell(git reset --hard *)",
+      "PowerShell(git commit --amend)",
+      "PowerShell(git commit --amend *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_hook.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_refresh.py\"",
+            "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/dispatcher_watch.py\"",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_hook.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_refresh.py\"",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/role_guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Write|Edit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_hook.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/context_budget_hook.py\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_hook.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/context_budget_hook.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_refresh.py\"",
+            "async": true
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/mailbox_deliver.py\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/prompt_router.py\""
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_hook.py\""
+          },
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/context_budget_hook.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_refresh.py\"",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/finish_guard.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/context_budget_hook.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_hook.py\"",
+            "timeout": 600
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_refresh.py\"",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/context_budget_hook.py\""
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_refresh.py\"",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_refresh.py\"",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_hook.py\""
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_refresh.py\"",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/mailbox_deliver.py\""
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/hooks/board_hook.py\""
+          }
+        ]
+      }
+    ]
+  }
+}

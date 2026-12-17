@@ -1,0 +1,47 @@
+/* Раздел «Harness runtime» (H-172) — только переменные --board-*. Компонент
+   ответа (.board-decide*, .board-input*), чипы и панели — из core.css; здесь —
+   своё разделу: сетка блоков, блок PRD, агенты, действия владельца, журнал. */
+.board-runtime-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.board-runtime-head .board-panel-title { margin: 0; }
+.board-runtime-beat { font-size: 13px; }
+.board-runtime-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--board-pad); align-items: start; }
+@media (max-width: 1100px) { .board-runtime-grid { grid-template-columns: minmax(0, 1fr); } }
+.board-runtime-blocks, .board-runtime-side { display: flex; flex-direction: column; gap: var(--board-pad); min-width: 0; }
+.board-runtime-block { display: flex; flex-direction: column; gap: 10px; }
+.board-runtime-block-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.board-runtime-number { font: 650 16px/24px var(--board-font-display); color: var(--board-accent-strong); }
+/* Номер — ссылка на prd.md: подчёркнут всегда, иначе не видно, что он кликается. */
+a.board-runtime-number { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a.board-runtime-number:hover { text-decoration-thickness: 2px; }
+.board-runtime-chip { height: 24px; font-size: 12px; flex: none; }
+.board-runtime-title { margin: 0; font-size: 17px; line-height: 24px; overflow-wrap: anywhere; }
+.board-runtime-agents, .board-runtime-action-list, .board-runtime-journal-list { list-style: none; margin: 0; padding: 0; }
+.board-runtime-agent { padding: 10px 12px; border-radius: var(--board-radius-sm); background: var(--board-surface-sunken); }
+.board-runtime-agent + .board-runtime-agent { margin-top: 8px; }
+.board-runtime-agent-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.board-runtime-role { font-weight: 600; }
+.board-runtime-sid { color: var(--board-accent-strong); flex: none; }
+.board-runtime-pid { font-size: 13px; }
+.board-runtime-ago { margin-left: auto; color: var(--board-muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.board-runtime-task { margin: 4px 0 0; font-size: 14px; overflow-wrap: anywhere; }
+.board-runtime-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 6px 0 0; font-size: 14px; }
+.board-runtime-fact-key { color: var(--board-muted); }
+.board-runtime-fact { margin: 0; display: flex; align-items: center; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.board-runtime-missing { color: var(--board-warn-ink); }
+.board-runtime-say { margin-top: 6px; font-size: 14px; }
+.board-runtime-say-text { cursor: pointer; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+/* -webkit-box снимает маркер summary — свёрнутому сообщению свой знак «раскрыть». */
+.board-runtime-say:not([open]) .board-runtime-say-text::before { content: "▸ "; color: var(--board-ink); font-size: 1.2em; line-height: 1; }
+.board-runtime-say[open] .board-runtime-say-text { display: list-item; -webkit-line-clamp: unset; line-clamp: unset; }
+.board-runtime-say-missing { margin: 6px 0 0; font-size: 13px; }
+.board-runtime-actions { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--board-line); }
+.board-runtime-subtitle { margin: 0; }
+.board-runtime-action { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-top: 1px solid var(--board-line); }
+.board-runtime-action:first-child { border-top: 0; }
+.board-runtime-action > .board-runtime-action-text, .board-runtime-action > .board-decide, .board-runtime-action > .board-decide-command, .board-runtime-action > .board-runtime-answered { flex-basis: 100%; margin: 0; }
+.board-runtime-action-text { overflow-wrap: anywhere; }
+.board-runtime-action-meta { font-size: 13px; }
+.board-runtime-blocker { box-shadow: inset 3px 0 0 var(--board-error-ink); padding-left: 10px; }
+.board-runtime-journal-entry { display: flex; align-items: baseline; gap: 10px; padding: 6px 0; border-top: 1px solid var(--board-line); min-width: 0; }
+.board-runtime-journal-entry:first-child { border-top: 0; }
+.board-runtime-journal-entry span { min-width: 0; overflow-wrap: anywhere; }

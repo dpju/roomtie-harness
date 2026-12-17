@@ -1,0 +1,4 @@
+# rule: Н5
+# layer: domain
+# TODO разобраться с округлением
+VALUE = 1

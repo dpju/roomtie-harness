@@ -1,0 +1,7 @@
+# rule: Н2
+# layer: domain
+import random
+
+
+def pick(items):
+    return random.choice(items)

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="board-template" content="{{template}}">
+<title>Доска харнесса</title>
+<style id="board-core">{{core_css}}</style>
+<style id="board-sections">{{section_css}}</style>
+<style id="board-theme-files">{{theme_files_css}}</style>
+<style id="board-theme">{{theme_css}}</style>
+</head>
+<body class="board-page" data-template="{{template}}" data-refresh="{{refresh_seconds}}" data-file="{{data_file}}" data-mode="read">
+<header class="board-bar" id="board-bar">
+  <h1 class="board-title">Доска харнесса</h1>
+  <span class="board-fresh" id="board-fresh" role="status" aria-live="polite">данных ещё нет</span>
+  <label class="board-search-wrap"><span class="board-visually-hidden">Поиск</span>
+    <input class="board-search" id="board-search" type="search" placeholder="Поиск по доске" autocomplete="off">
+  </label>
+</header>
+<div class="board-banners" id="board-banners">
+  <noscript><div class="board-banner board-banner-error">Без JavaScript доска не показывает данные: они лежат в {{data_file}} рядом со страницей.</div></noscript>
+</div>
+<nav class="board-tabs" id="board-tabs" role="tablist" aria-label="Разделы доски"></nav>
+<main class="board-main" id="board-main"></main>
+<footer class="board-footer" id="board-footer"></footer>
+<script>{{core_js}}</script>
+<script>{{section_js}}</script>
+<script>Board.start();</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+"""Образец сторожа H-129: подмена модуля `tools/` в тесте харнесса.
+
+Строки 13, 15 и 20 — ошибки сторожа; строка 24 помечена как копия под другим
+именем и ошибок не дают. Текст в строке (вложенный прогон) сторож не читает."""
+
+import importlib.util
+import sys
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parents[4] / "tools"
+
+
+spec = importlib.util.spec_from_file_location("decisions", TOOLS / "decisions.py")
+module = importlib.util.module_from_spec(spec)
+sys.modules["decisions"] = module
+spec.loader.exec_module(module)
+
+
+def patched(monkeypatch, other):
+    monkeypatch.setitem(sys.modules, "board", other)
+
+
+def hook_copy(tree: Path):
+    copy = importlib.util.spec_from_file_location(  # module-copy: копия хука во временном дереве
+        "guard_in_tree", tree / "tools" / "hooks" / "guard.py"
+    )
+    return copy
+
+
+NESTED = "spec = importlib.util.spec_from_file_location('probe', path)\nsys.modules['probe'] = m\n"

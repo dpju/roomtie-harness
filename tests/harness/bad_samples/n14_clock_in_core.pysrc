@@ -1,0 +1,7 @@
+# rule: Н14
+# layer: application
+from datetime import datetime
+
+
+def stamp():
+    return datetime.now()

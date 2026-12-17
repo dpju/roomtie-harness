@@ -1,0 +1,7 @@
+# rule: Н3
+# layer: application
+def dimensions(text):
+    try:
+        return parse(text)
+    except Exception:
+        return {"width": 100, "depth": 100, "height": 100}

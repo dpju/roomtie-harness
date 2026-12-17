@@ -1,0 +1,7 @@
+{
+  "agentType": "general-purpose",
+  "description": "Поручение, стенограмма которого не записалась",
+  "toolUseId": "toolu_spawn_d4",
+  "spawnDepth": 1,
+  "finished": false
+}

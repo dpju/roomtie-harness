@@ -1,0 +1,84 @@
+/* Раздел «Агенты» (H-117) — только переменные --board-*. */
+/* Счётчик вкладки есть, только когда кто-то ждёт владельца, — поэтому он
+   всегда цвета предупреждения. */
+/* Специфичность выше счётчика дизайн-системы у выбранной вкладки: файлы темы
+   вставляются после стилей разделов. */
+.board-tabs .board-tab[data-tab="agents"] .board-tab-count.board-tab-count { background: var(--board-warn-bg); color: var(--board-warn-ink); font-weight: 650; }
+.board-agents-owner { border-left: 4px solid var(--board-warn-ink); }
+.board-agents-owner-list { list-style: none; margin: 0; padding: 0; }
+/* H-142: строка блока — шапка (кто, сколько ждёт) и тело (чего ждут, ответ). */
+.board-agents-owner-row, .board-agents-asked-row { padding: 10px 0; border-top: 1px solid var(--board-line); min-width: 0; }
+.board-agents-owner-row:first-child, .board-agents-asked-row:first-child { border-top: 0; }
+.board-agents-owner-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
+.board-agents-owner-head .board-task { flex: 1 1 240px; }
+.board-agents-asked { border-left: 4px solid var(--board-accent-soft); }
+.board-agents-asked-summary { cursor: pointer; font-weight: 650; color: var(--board-muted); padding: 2px 0; }
+.board-agents-asked[open] > .board-agents-asked-summary { margin-bottom: 6px; }
+.board-agents-asked-text { margin: 4px 0 0; font-size: 14px; color: var(--board-muted); overflow-wrap: anywhere; }
+.board-agents-jump {
+  height: 30px; padding: 0 12px; border: 1px solid var(--board-line); border-radius: var(--board-radius-full);
+  background: var(--board-surface); color: var(--board-accent-strong); font: inherit; font-size: 13px; cursor: pointer; flex: none;
+}
+.board-agents-jump:hover { background: var(--board-accent-soft); }
+.board-agents-jump:focus-visible { outline: 2px solid var(--board-accent); outline-offset: 1px; }
+.board-agents-note { margin: -4px 0 8px; font-size: 13px; }
+.board-agent { padding: 12px 0 12px 14px; border-top: 1px solid var(--board-line); border-left: 3px solid transparent; min-width: 0; }
+.board-agents-tree > .board-agent:first-of-type { border-top: 0; }
+.board-agent-flagged { border-left-color: var(--board-warn-ink); background: var(--board-warn-bg); border-radius: var(--board-radius-md); border-top-color: transparent; margin: 4px 0; padding-right: 12px; }
+.board-agent-flagged .board-agent:not(.board-agent-flagged) { background: var(--board-surface); border-radius: var(--board-radius-md); padding-right: 12px; }
+.board-agent-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.board-agent-top .board-chip { height: 24px; font-size: 12px; }
+.board-agent-role { background: var(--board-surface-sunken); color: var(--board-ink); }
+.board-agent-flag { font-weight: 650; }
+/* На подсвеченной карточке фон уже цвета предупреждения: флаг — на поверхности
+   с обводкой, иначе он сливается с фоном. */
+.board-agent-flagged > .board-agent-top .board-agent-flag { background: var(--board-surface); box-shadow: inset 0 0 0 1px currentColor; }
+.board-agent-grid {
+  display: grid; grid-template-columns: minmax(160px, 1fr) minmax(220px, 1.4fr) minmax(220px, 1.6fr);
+  gap: 6px var(--board-pad); margin-top: 8px; min-width: 0;
+}
+@media (max-width: 1100px) { .board-agent-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.board-agent-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.board-agent-label { font-size: 12px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--board-muted); }
+.board-agent-value { min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.board-agent-model { font-family: var(--board-font-mono); font-size: 13px; }
+.board-agent-unknown { color: var(--board-error-ink); font-family: var(--board-font-text); }
+.board-agent-context, .board-agent-action { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.board-agent-level { height: 22px; font-size: 12px; flex: none; }
+.board-agent-tool { color: var(--board-accent-strong); flex: none; }
+.board-agent-target { flex: 1 1 160px; min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.board-agent-notes { list-style: none; margin: 6px 0 0; padding: 0; font-size: 13px; }
+.board-agent-notes li { color: var(--board-muted); overflow-wrap: anywhere; }
+.board-agent-children { margin-top: 10px; margin-left: 6px; padding-left: 12px; border-left: 2px solid var(--board-line); }
+.board-agent-children > .board-agent:first-child { border-top: 0; }
+.board-agent-finished { margin-top: 6px; }
+.board-agent-finished-summary { cursor: pointer; color: var(--board-muted); font-size: 14px; padding: 4px 0; }
+.board-agent-finished[open] > .board-agent-finished-summary { margin-bottom: 4px; }
+/* H-142: «спросил, работает дальше» — спокойная пометка, не подсветка блока. */
+.board-agent-asked { border-left-color: var(--board-accent-soft); }
+.board-agent-flag-blocked { font-weight: 700; }
+.board-agent-flag-asked { font-weight: 500; }
+.board-agent-wait { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-size: 14px; min-width: 0; }
+.board-agent-wait-line { margin: 0; flex: 1 1 320px; min-width: 0; overflow-wrap: anywhere; }
+.board-agent-wait-blocked .board-agent-wait-line { color: var(--board-warn-ink); font-weight: 600; }
+.board-agent-wait-asked { flex-direction: column; align-items: stretch; color: var(--board-muted); }
+/* Основа 320 px — ширина строки блока (row); в колонке спроса она стала бы
+   высотой (вердикт critic по H-142: 320 px пустоты под каждой строкой). */
+.board-agent-wait-asked > .board-agent-wait-line { flex: none; }
+.board-agent-wait-more > .board-agent-wait-summary { cursor: pointer; color: var(--board-accent-strong); font-size: 13px; }
+.board-agent-answer { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; min-width: 0; color: var(--board-ink); }
+.board-agent-awaits { padding: 8px 12px; border-left: 3px solid var(--board-warn-ink); background: var(--board-surface-sunken); border-radius: var(--board-radius-md); min-width: 0; }
+.board-agent-awaits .board-agent-label { margin: 0 0 4px; }
+.board-agent-awaits-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+code.board-agent-awaits-text { display: block; font-family: var(--board-font-mono); font-size: 13px; }
+.board-agent-awaits-missing, .board-agent-unblock-note, .board-agent-offline { margin: 0; font-size: 13px; }
+.board-agent-question { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.board-agent-question-title { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.board-agent-question-essence { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; }
+.board-agent-question-default { margin: 0; font-size: 13px; color: var(--board-muted); }
+.board-agent-question-done { margin: 0; font-size: 14px; color: var(--board-ok-ink); font-weight: 600; overflow-wrap: anywhere; }
+.board-agent-unremovable { padding: 8px 12px; border-radius: var(--board-radius-md); background: var(--board-error-bg); color: var(--board-error-ink); font-size: 14px; min-width: 0; }
+.board-agent-unremovable p { margin: 0; overflow-wrap: anywhere; }
+.board-agent-unremovable .board-agent-window { margin-top: 4px; color: var(--board-ink); }
+.board-agent-permit { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.board-agent-answer-trail { margin: 0; }

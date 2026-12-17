@@ -1,0 +1,17 @@
+"""Образец H-122: тест поднимает браузер мимо стенда (`browser_bench`).
+
+Драйвер `sync_playwright()` запущен на рабочем столе человека, и браузер
+`chromium.launch` — тоже: скрытое окно headless Edge даёт записи в Alt-Tab
+(F-196). Проверка `tests/harness/test_browser_launch_point.py` обязана назвать
+этот файл и обе строки."""
+
+from playwright.sync_api import sync_playwright
+
+
+def test_page_title() -> None:
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(headless=True)
+        page = browser.new_page()
+        page.set_content("<title>x</title>")
+        assert page.title() == "x"
+        browser.close()

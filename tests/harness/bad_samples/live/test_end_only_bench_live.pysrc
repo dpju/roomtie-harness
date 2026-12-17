@@ -1,0 +1,37 @@
+"""Образец плохого живого замера (H-080, F-181): платные кадры в цикле, итог —
+одним куском после цикла. Прерванный прогон не оставляет на диске ничего, и
+итог восстанавливают повтором по хранилищу с доплатой живыми вызовами.
+
+`tools/check_live_benches.py` обязан назвать этот модуль и тест. Расширение
+`.pysrc`: pytest образец не собирает, линтер и mypy не разбирают.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+
+import pytest
+
+BENCH_ENV = "INTERIOR_SAMPLE_BENCH"
+OUT_ENV = "INTERIOR_SAMPLE_BENCH_OUT"
+ROOMS = ("R01", "R02", "R03")
+
+
+def _out() -> Path:
+    if os.environ.get(BENCH_ENV) != "1":
+        pytest.skip(f"замер не заказан: {BENCH_ENV}=1 не задана")
+    return Path(os.environ[OUT_ENV])
+
+
+def _paid_frame(room: str) -> dict[str, object]:
+    return {"room": room, "cost_rub": 12.5}
+
+
+def test_frames_written_at_the_end() -> None:
+    out = _out()
+    rows = []
+    for room in ROOMS:
+        rows.append(_paid_frame(room))
+    (out / "frames.json").write_text(json.dumps(rows), "utf-8")

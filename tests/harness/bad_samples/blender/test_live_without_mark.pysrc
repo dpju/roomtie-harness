@@ -1,0 +1,48 @@
+"""Плохой образец H-068: модуль живых тестов Blender без маркера `blender`.
+
+Три теста запускают настоящий Blender по `INTERIOR_BLENDER_BIN` — фикстурой,
+сами и через помощник — и маркера не несут: `verify` исполнил бы их. Четвёртый
+собирает задание без Blender и маркер нести не обязан. Проверка
+`pytest_levels.blender_scan` обязана назвать первые три с именем этого файла
+(`tests/harness/test_blender_frozen.py`).
+"""
+
+import os
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from interior.adapters.renderer_blender import ENV_BLENDER_BIN, blender_problem
+
+pytestmark = pytest.mark.level("plan01")
+
+
+@pytest.fixture
+def blender_bin() -> Path:
+    raw = os.environ.get(ENV_BLENDER_BIN)
+    problem = blender_problem(raw)
+    if problem is not None or raw is None:
+        pytest.skip(f"рендер настоящим Blender не проверен — {problem}")
+    return Path(raw.strip())
+
+
+def _version() -> str:
+    raw = os.getenv("INTERIOR_BLENDER_BIN", "")
+    return subprocess.run([raw, "--version"], capture_output=True, text=True).stdout
+
+
+def test_renders_through_a_fixture(blender_bin: Path, tmp_path: Path) -> None:
+    subprocess.run([str(blender_bin), "--background", "--version"], check=True)
+
+
+def test_reads_the_variable_itself() -> None:
+    subprocess.run([os.environ["INTERIOR_BLENDER_BIN"], "--version"], check=True)
+
+
+def test_through_a_helper() -> None:
+    assert _version()
+
+
+def test_job_is_built_without_blender(tmp_path: Path) -> None:
+    assert tmp_path.is_dir()

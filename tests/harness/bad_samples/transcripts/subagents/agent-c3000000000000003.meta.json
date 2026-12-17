@@ -1,0 +1,10 @@
+{
+  "agentType": "general-purpose",
+  "isBuiltIn": true,
+  "description": "Проверить вложенным агентом",
+  "toolUseId": "toolu_spawn_c3",
+  "spawnDepth": 2,
+  "model": "claude-fable-5-1",
+  "modelNotNamed": false,
+  "finished": true
+}

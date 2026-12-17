@@ -1,0 +1,4 @@
+# rule: Н11
+# layer: application
+def rotate(item, angle):
+    return item.model_copy(update={"rot": angle})

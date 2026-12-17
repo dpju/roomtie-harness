@@ -1,0 +1,5 @@
+# rule: Н9
+# layer: application
+from interior.adapters.catalog_memory import InMemoryCatalogRepository
+
+REPO = InMemoryCatalogRepository()

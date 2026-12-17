@@ -1,0 +1,9 @@
+/* Раздел «Диспетчер» (H-171) — только переменные --board-*. */
+.board-dispatcher-state { margin: 0 0 8px; padding: 8px 12px; border-radius: var(--board-radius-md); font-weight: 600; }
+.board-dispatcher-alive { background: var(--board-ok-bg); color: var(--board-ok-ink); }
+.board-dispatcher-stale { background: var(--board-error-bg); color: var(--board-error-ink); }
+.board-dispatcher-pause { margin: 0 0 8px; color: var(--board-muted); }
+.board-dispatcher-paused { color: var(--board-warn-ink); font-weight: 600; }
+.board-dispatcher-leases { list-style: none; margin: 0; padding: 0; }
+.board-dispatcher-lease { display: flex; align-items: baseline; gap: 10px; padding: 4px 0; border-top: 1px solid var(--board-line); overflow-wrap: anywhere; }
+.board-dispatcher-lease:first-child { border-top: 0; }

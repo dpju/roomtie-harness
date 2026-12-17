@@ -1,0 +1,69 @@
+/* Раздел «Решения и вопросы» (H-118) — только переменные --board-*.
+   Открытая запись — с цветной кромкой слева тоном акцента (новая — шире),
+   тоном предупреждения у застоявшейся, тоном ошибки у блокирующей карточку;
+   закрытая — без кромки и приглушена. */
+.board-dec-head { display: flex; flex-direction: column; gap: 12px; }
+.board-dec-head-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--board-pad); flex-wrap: wrap; }
+.board-dec-head .board-panel-title { margin: 0; }
+.board-dec-stats { margin: 0; font-variant-numeric: tabular-nums; }
+.board-dec-filters { gap: var(--board-gap); }
+.board-dec-filter { display: inline-flex; align-items: center; gap: 8px; }
+.board-dec-filter-count {
+  min-width: 22px; height: 20px; padding: 0 6px; border-radius: var(--board-radius-full);
+  background: var(--board-surface); font-size: 12px; font-weight: 600;
+  display: inline-grid; place-items: center; font-variant-numeric: tabular-nums;
+}
+.board-dec-hint { margin: 0; font-size: 13px; }
+.board-dec-list { display: flex; flex-direction: column; gap: 0; padding-top: 12px; padding-bottom: 12px; }
+.board-dec-counter { margin: 0 0 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+.board-dec {
+  position: relative; padding: 10px 0 10px 16px; border-top: 1px solid var(--board-line); min-width: 0;
+}
+.board-dec::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px;
+  border-radius: var(--board-radius-full); background: transparent;
+}
+.board-dec-open::before { background: var(--board-accent); }
+.board-dec-fresh::before { width: 4px; }
+.board-dec-stale::before { background: var(--board-warn-ink); }
+.board-dec-blocking::before, .board-dec-broken::before { background: var(--board-error-ink); }
+.board-dec-answered .board-dec-phrase, .board-dec-withdrawn .board-dec-phrase,
+.board-dec-defaulted .board-dec-phrase { font-weight: 450; color: var(--board-muted); }
+.board-dec-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.board-dec-number {
+  font: 600 14px/20px var(--board-font-mono); color: var(--board-accent-strong);
+  text-decoration: none; margin-right: 4px;
+}
+.board-dec-number:hover, .board-dec-card-link:hover { text-decoration: underline; }
+.board-dec-chip { height: 22px; padding: 0 8px; font-size: 12px; flex: none; }
+.board-dec-chip-confirm { background: transparent; color: var(--board-warn-ink); box-shadow: inset 0 0 0 1px var(--board-warn-ink); }
+.board-dec-age { margin-left: auto; color: var(--board-muted); font-size: 13px; flex: none; font-variant-numeric: tabular-nums; }
+.board-dec-phrase { margin: 4px 0 2px; font-weight: 600; overflow-wrap: anywhere; }
+.board-dec-facts { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; row-gap: 0; font-size: 14px; line-height: 22px; }
+.board-dec-fact { display: contents; }
+.board-dec-fact-label { color: var(--board-muted); }
+.board-dec-fact-value { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.board-dec-default { color: var(--board-muted); }
+.board-dec-cards { display: inline-flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.board-dec-card { display: inline-flex; align-items: center; gap: 6px; }
+.board-dec-card-link { font: 600 13px/20px var(--board-font-mono); color: var(--board-accent-strong); text-decoration: none; }
+.board-dec-via { font-size: 12px; }
+.board-dec-more { margin-top: 2px; }
+.board-dec-more-summary { cursor: pointer; color: var(--board-muted); font-size: 13px; width: max-content; max-width: 100%; }
+.board-dec-inside { color: var(--board-warn-ink); font-weight: 600; }
+.board-dec-essence {
+  margin: 8px 0; padding: 12px var(--board-pad); border-radius: var(--board-radius-md);
+  background: var(--board-surface-sunken); white-space: pre-wrap; overflow-wrap: anywhere;
+  font-size: 14px; max-width: 80ch;
+}
+.board-dec-facts-extra { font-size: 13px; }
+.board-dec-problems { margin: 6px 0 0; padding-left: 18px; color: var(--board-error-ink); font-size: 13px; }
+.board-dec-mark { background: var(--board-warn-bg); color: inherit; border-radius: 3px; padding: 0 1px; box-shadow: 0 0 0 1px var(--board-warn-ink) inset; }
+.board-dec-none { margin: 12px 0 0; }
+@media (max-width: 760px) {
+  .board-dec-facts { grid-template-columns: minmax(0, 1fr); }
+  .board-dec-fact-label { margin-top: 4px; font-size: 12px; }
+}
+/* Итог ответа, данного на этой странице (H-141): запись уже закрыта, строка
+   над списком говорит, что записано и дошло ли до спросившего. */
+.board-dec-done { margin: 0 0 6px; font-size: 13px; overflow-wrap: anywhere; }

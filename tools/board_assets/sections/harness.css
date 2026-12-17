@@ -1,0 +1,32 @@
+/* Раздел «Роадмап харнесса» (H-120) — только переменные --board-*. Карточка —
+   общий компонент Board.card ядра (core.css, .board-card-*: тот же вид, что
+   подсказка Ганта H-119); здесь — только своё разделу: шапка групп, сетка,
+   пометка «в работе», обрезка источника, счётчики уроков. */
+.board-harness-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--board-pad); flex-wrap: wrap; }
+.board-harness-summary { display: flex; gap: var(--board-gap); flex-wrap: wrap; }
+.board-harness-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.board-harness-head .board-panel-title { margin: 0; }
+.board-harness-summary-toggle { cursor: pointer; color: var(--board-muted); font-size: 14px; }
+.board-harness-done[open] > .board-harness-summary-toggle { margin-bottom: 12px; }
+.board-harness-cards {
+  display: grid; gap: 12px; align-items: start;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+}
+.board-harness-active { border-color: var(--board-progress-ink); box-shadow: inset 3px 0 0 var(--board-progress-ink); }
+.board-harness-source { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.board-harness-counters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.board-harness-counter {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 10px;
+  border-radius: var(--board-radius-sm); background: var(--board-surface-sunken); min-width: 0;
+}
+.board-harness-counter-num { font: 650 18px/24px var(--board-font-display); font-variant-numeric: tabular-nums; }
+.board-harness-counter-name { font-size: 12px; line-height: 16px; color: var(--board-muted); }
+.board-harness-counter-helped:not(.board-harness-counter-zero) { background: var(--board-ok-bg); color: var(--board-ok-ink); }
+.board-harness-counter-harmed:not(.board-harness-counter-zero) { background: var(--board-error-bg); color: var(--board-error-ink); }
+.board-harness-counter-helped:not(.board-harness-counter-zero) .board-harness-counter-name,
+.board-harness-counter-harmed:not(.board-harness-counter-zero) .board-harness-counter-name { color: inherit; }
+/* Ответ на предложение (H-144): компонент ответа ядра (.board-decide) под
+   разделителем карточки. */
+.board-harness-answer { display: flex; flex-direction: column; gap: 8px; padding-top: 10px; border-top: 1px solid var(--board-line); }
+.board-harness-answer-title { margin: 0; font-size: 13px; font-weight: 600; color: var(--board-muted); }
+.board-harness-answer-done { margin: 0; font-size: 14px; }

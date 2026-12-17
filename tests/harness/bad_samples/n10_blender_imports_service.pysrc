@@ -1,0 +1,7 @@
+# rule: Н10
+# layer: render
+import pydantic
+
+
+def build(scene):
+    return pydantic.BaseModel

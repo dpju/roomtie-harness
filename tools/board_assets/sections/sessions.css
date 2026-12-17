@@ -1,0 +1,34 @@
+/* Раздел «Сессии» (H-114) — только переменные --board-*. */
+.board-sessions-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--board-pad); align-items: start; }
+@media (max-width: 1100px) { .board-sessions-grid { grid-template-columns: minmax(0, 1fr); } }
+.board-sessions-head { display: flex; align-items: center; justify-content: space-between; gap: var(--board-pad); flex-wrap: wrap; margin-bottom: 12px; }
+.board-sessions-head .board-panel-title { margin: 0; }
+.board-session { padding: 12px 0; border-top: 1px solid var(--board-line); }
+.board-session:first-of-type { border-top: 0; }
+.board-session-top { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.board-dot { width: 10px; height: 10px; border-radius: 50%; flex: none; align-self: center; background: var(--board-muted); }
+.board-dot-fresh { background: var(--board-ok-ink); }
+.board-dot-warn, .board-dot-warm { background: var(--board-warn-ink); }
+.board-dot-cold { background: var(--board-line); }
+.board-sid { color: var(--board-accent-strong); flex: none; }
+.board-task { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.board-task.board-muted { font-weight: 400; }
+.board-ago { margin-left: auto; color: var(--board-muted); font-size: 13px; flex: none; font-variant-numeric: tabular-nums; }
+.board-files { margin-top: 6px; }
+.board-files-summary { cursor: pointer; color: var(--board-muted); font-size: 14px; }
+.board-files-list, .board-journal { list-style: none; margin: 6px 0 0; padding: 0; }
+.board-file, .board-journal-entry { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; min-width: 0; }
+.board-path { min-width: 0; overflow-wrap: anywhere; }
+.board-path-outside { color: var(--board-muted); }
+.board-badge { height: 22px; font-size: 12px; flex: none; }
+.board-journal-entry { border-top: 1px solid var(--board-line); padding: 6px 0; }
+.board-journal-entry:first-child { border-top: 0; }
+.board-journal-entry span { min-width: 0; overflow-wrap: anywhere; }
+/* H-140: поручение владельца, ответ, переход к агенту. */
+.board-session-jump {
+  height: 28px; padding: 0 12px; border: 1px solid var(--board-line); border-radius: var(--board-radius-full);
+  background: var(--board-surface); color: var(--board-accent-strong); font: inherit; font-size: 13px; cursor: pointer; flex: none;
+}
+.board-session-jump:hover { background: var(--board-accent-soft); }
+.board-session-jump:focus-visible { outline: 2px solid var(--board-accent); outline-offset: 1px; }
+.board-session-reply { margin: 4px 0 0; font-size: 14px; overflow-wrap: anywhere; }
